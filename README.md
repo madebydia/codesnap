@@ -41,12 +41,15 @@ Produces:
 
 ## Presets
 
-| Preset   | Size      | Aspect | Use case              |
-|----------|-----------|--------|-----------------------|
-| `x`      | 1200x675  | 16:9   | X/Twitter posts       |
-| `x-tall` | 1080x1080 | 1:1    | X posts (longer code) |
-| `ig`     | 1080x1080 | 1:1    | Instagram             |
-| `og`     | 1200x630  | 1.9:1  | Social preview / OG   |
+| Preset    | Size      | Aspect | Use case              |
+|-----------|-----------|--------|-----------------------|
+| `x`       | 1200x675  | 16:9   | X/Twitter posts       |
+| `x-tall`  | 1080x1080 | 1:1    | X posts (longer code) |
+| `x-pair`  | 700x800   | 7:8    | X two-image posts     |
+| `ig`      | 1080x1080 | 1:1    | Instagram             |
+| `ig-story`| 1080x1920 | 9:16   | Instagram story       |
+| `og`      | 1200x630  | 1.9:1  | Social preview / OG   |
+| `auto`    | fits code | —      | Auto-size to content  |
 
 Without a preset, codesnap auto-sizes to fit the code (square for 10+ lines, 16:9 for shorter).
 
@@ -62,8 +65,17 @@ Without a preset, codesnap auto-sizes to fit the code (square for 10+ lines, 16:
   maxFontSize: 16,        // cap for auto-scaling
   showLineNumbers: true,  // line numbers (default: true)
   background: 'linear-gradient(...)' // custom background
+  fontFamily: "'JetBrains Mono', monospace", // code font stack
+  padding: '24px',           // inner padding around the code
+  borderRadius: '12px',      // rounded corners of the window
+  windowControls: true,      // mac traffic-light buttons (default: true)
+  targetWidth: 1200,         // explicit output width (overrides preset)
+  targetHeight: 630,         // explicit output height (overrides preset)
+  minFontSize: 11,           // floor for auto-scaling
 }
 ```
+
+Note: `preset` is just a shortcut for `targetWidth`/`targetHeight` — passing those two directly gives the same result.
 
 ## How it works
 
