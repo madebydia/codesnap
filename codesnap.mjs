@@ -189,10 +189,6 @@ function buildHTML(code, options = {}) {
     ? `background: ${t.crust};`
     : `background: ${background};`;
 
-  const lineNumbersHTML = showLineNumbers
-    ? lines.map((_, i) => `<span style="color:${t.overlay0};user-select:none;text-align:right;padding-right:16px;min-width:2em;display:inline-block">${i + 1}</span>`).join('\n')
-    : '';
-
   const windowControlsHTML = windowControls ? `
     <div style="display:flex;gap:8px;padding:12px 16px;align-items:center">
       <div style="width:12px;height:12px;border-radius:50%;background:${t.red}"></div>

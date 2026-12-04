@@ -1,5 +1,9 @@
 # codesnap
 
+<p align="center"><img src="social-preview.png" alt="codesnap example screenshot" width="600"></p>
+
+<!-- social preview -->
+
 Built by [@madebydia](https://x.com/madebydia)
 
 Generate pretty code screenshots from your terminal. Catppuccin Mocha and Latte themes, platform-optimized presets, auto font scaling.
