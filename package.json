@@ -5,9 +5,15 @@
   "main": "codesnap.mjs",
   "type": "module",
   "scripts": {
-    "test": "node test.mjs"
+    "test": "node test.mjs",
+    "check": "node scripts/check.mjs"
   },
-  "keywords": ["codesnap", "screenshots", "catppuccin", "code"],
+  "keywords": [
+    "codesnap",
+    "screenshots",
+    "catppuccin",
+    "code"
+  ],
   "author": "Diana <diana@madebydia.com>",
   "license": "MIT",
   "dependencies": {

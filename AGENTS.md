@@ -10,9 +10,9 @@ auto-scale to fill the target size.
 - Install: `npm install` (pulls playwright), then `npx playwright install
   chromium` once.
 - Test: `npm test` → `test.mjs`.
-- Manual check: `node -e "import('./codesnap.mjs').then(async m => { await
-  m.snap('const x = 1;', '/tmp/out.png', { preset: 'og' }); })"` and eyeball
-  the PNG (dimensions, clipping, scaling).
+- Manual check: `npm run check` → `scripts/check.mjs`, which renders a sample
+  snippet to `/tmp/codesnap-check.png`; eyeball the PNG (dimensions, clipping,
+  scaling).
 - The README is the product page: the presets table and Options block must
   match `codesnap.mjs` exactly (they have drifted before). Update both together.
 
