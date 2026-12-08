@@ -85,6 +85,30 @@ Note: `preset` is just a shortcut for `targetWidth`/`targetHeight` — passing t
 
 Builds an HTML page with Catppuccin-themed syntax highlighting, renders it with Playwright's headless Chromium, and screenshots it. Font size auto-scales to fill the target dimensions. Long lines wrap at word boundaries.
 
+## Build, test, deploy
+
+- No build step: `codesnap.mjs` is a single dependency-free Node module; the
+  only dependency is `playwright` (headless Chromium renders the image).
+- First-time setup: `npm install` then `npx playwright install chromium`.
+- Test: `npm test` (runs `test.mjs`).
+- Distribution is manual by design — copy `codesnap.mjs` into your project.
+  There is no npm package (do not publish one without the owner's call; a
+  playwright dependency makes npx installs heavy).
+- There is no site to deploy. The live page at
+  [madebydia.com/codesnap](https://madebydia.com/codesnap) is just GitHub's
+  Jekyll render of this README (project Pages on this repo). GitHub strips
+  custom `<head>` content on Jekyll-rendered README pages, so `og:image` meta
+  tags cannot be injected there — `social-preview.png` in-repo plus the repo's
+  GitHub social card is the practical route.
+
+## Gotchas
+
+- Keep the presets table in sync with the presets object in `codesnap.mjs` —
+  they have drifted before. Options are also documented here; update both
+  together.
+- Playwright browsers are not installed by `npm install` alone; CI/local runs
+  need `npx playwright install chromium` once.
+
 ## License
 
 MIT
