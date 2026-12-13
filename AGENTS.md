@@ -9,10 +9,13 @@ auto-scale to fill the target size.
 
 - Install: `npm install` (pulls playwright), then `npx playwright install
   chromium` once.
-- Test: `npm test` → `test.mjs`.
+- Test: `npm test` → `test.mjs` (12 checks, headless via Playwright; no test
+  framework, just the script's own pass/fail tally and exit code).
 - Manual check: `npm run check` → `scripts/check.mjs`, which renders a sample
   snippet to `/tmp/codesnap-check.png`; eyeball the PNG (dimensions, clipping,
-  scaling).
+  scaling). `social-preview.png` must stay **1200x630** (the `og` preset size):
+  it doubles as the repo's social card and the top-of-README image. Verify the
+  dimensions after touching it (e.g. `identify social-preview.png`).
 - The README is the product page: the presets table and Options block must
   match `codesnap.mjs` exactly (they have drifted before). Update both together.
 
@@ -31,7 +34,12 @@ auto-scale to fill the target size.
 
 - `codesnap.mjs` — the entire tool.
 - `test.mjs` — test runner entry (`npm test`).
-- `social-preview.png` — README/social-card image.
+- `social-preview.png` — README/social-card image (keep 1200x630).
+- `favicon.ico` + `_includes/head-custom.html` — favicon for the Jekyll render.
+  The include is force-added past the `*.html` gitignore rule on purpose: that
+  rule targets generated output, not this hand-written config. Do not let a
+  clean-up re-ignore it. Added 2026-12-12 (PR #5); `/codesnap/favicon.ico`
+  verified 200 live post-merge.
 - `README.md` — usage, presets, options (product page).
 - `package.json` / `package-lock.json` — name, `test` script, playwright dep.
 
