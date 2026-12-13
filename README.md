@@ -90,7 +90,8 @@ Builds an HTML page with Catppuccin-themed syntax highlighting, renders it with 
 - No build step: `codesnap.mjs` is a single dependency-free Node module; the
   only dependency is `playwright` (headless Chromium renders the image).
 - First-time setup: `npm install` then `npx playwright install chromium`.
-- Test: `npm test` (runs `test.mjs`).
+- Test: `npm test` (runs `test.mjs`, 12 headless render checks).
+- Manual check: `npm run check` (renders a sample snippet to `/tmp/codesnap-check.png`; eyeball the PNG).
 - Distribution is manual by design — copy `codesnap.mjs` into your project.
   There is no npm package (do not publish one without the owner's call; a
   playwright dependency makes npx installs heavy).
@@ -100,6 +101,12 @@ Builds an HTML page with Catppuccin-themed syntax highlighting, renders it with 
   custom `<head>` content on Jekyll-rendered README pages, so `og:image` meta
   tags cannot be injected there — `social-preview.png` in-repo plus the repo's
   GitHub social card is the practical route.
+- The favicon (`favicon.ico` at repo root + `_includes/head-custom.html`, which
+  uncomments the favicon link) is force-added past the `*.html` gitignore rule
+  on purpose — that rule targets generated output, not this hand-written
+  config. Don't re-ignore it. Verified: `/codesnap/favicon.ico` returns 200.
+- `social-preview.png` must stay 1200x630 (the `og` preset size); it doubles as
+  the README hero image and the repo's social card.
 
 ## Gotchas
 
